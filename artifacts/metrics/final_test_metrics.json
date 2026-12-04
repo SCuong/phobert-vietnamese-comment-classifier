@@ -1,0 +1,233 @@
+{
+  "phase": "vn-social-006",
+  "evaluation_title": "Official Single-Shot Final Test Benchmark",
+  "test_frozen": true,
+  "frozen_timestamp_utc": "2026-09-23T18:49:05.962118+00:00",
+  "no_further_tuning_policy": "The canonical Test partition has been unsealed exactly once for final benchmark reporting. All Test metrics are permanently frozen. No further hyperparameter tuning, model selection, threshold modification, preprocessing alteration, or retraining is permitted.",
+  "split_provenance": {
+    "canonical_split_fingerprint": "0dbca436b68ca937f3eee0535d766599501bb85e72b95bf0058d5fd1a75e9a10",
+    "train_rows": 3422,
+    "val_rows": 735,
+    "test_rows": 739,
+    "seed": 42
+  },
+  "validation_selection_reference": {
+    "baseline_val_macro_f1": 0.7892,
+    "baseline_val_accuracy": 0.7905,
+    "phobert_val_macro_f1": 0.8135,
+    "phobert_val_accuracy": 0.8163
+  },
+  "baseline_test_metrics": {
+    "model_name": "TF-IDF + Logistic Regression (Selected Baseline)",
+    "test_rows": 739,
+    "accuracy": 0.7808,
+    "macro_f1": 0.7806,
+    "macro_f1_raw": 0.7805506282345285,
+    "macro_precision": 0.785,
+    "macro_recall": 0.7776,
+    "weighted_f1": 0.7815,
+    "per_class_metrics": {
+      "positive": {
+        "precision": 0.7124,
+        "recall": 0.7757,
+        "f1_score": 0.7427,
+        "support": 214
+      },
+      "negative": {
+        "precision": 0.7903,
+        "recall": 0.7989,
+        "f1_score": 0.7946,
+        "support": 184
+      },
+      "neutral": {
+        "precision": 0.7698,
+        "recall": 0.7181,
+        "f1_score": 0.7431,
+        "support": 149
+      },
+      "toxic": {
+        "precision": 0.8674,
+        "recall": 0.8177,
+        "f1_score": 0.8418,
+        "support": 192
+      }
+    },
+    "confusion_matrix_raw": [
+      [
+        166,
+        19,
+        18,
+        11
+      ],
+      [
+        18,
+        147,
+        9,
+        10
+      ],
+      [
+        34,
+        5,
+        107,
+        3
+      ],
+      [
+        15,
+        15,
+        5,
+        157
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.7757,
+        0.0888,
+        0.0841,
+        0.0514
+      ],
+      [
+        0.0978,
+        0.7989,
+        0.0489,
+        0.0543
+      ],
+      [
+        0.2282,
+        0.0336,
+        0.7181,
+        0.0201
+      ],
+      [
+        0.0781,
+        0.0781,
+        0.026,
+        0.8177
+      ]
+    ],
+    "classifier_classes": [
+      "negative",
+      "neutral",
+      "positive",
+      "toxic"
+    ]
+  },
+  "phobert_test_metrics": {
+    "model_name": "PhoBERT (Selected Epoch 3 Checkpoint)",
+    "checkpoint": "artifacts\\model\\phobert_best",
+    "test_rows": 739,
+    "accuracy": 0.8281,
+    "macro_f1": 0.8228,
+    "macro_f1_raw": 0.8228174566998779,
+    "macro_precision": 0.8256,
+    "macro_recall": 0.821,
+    "weighted_f1": 0.8281,
+    "per_class_metrics": {
+      "positive": {
+        "precision": 0.7965,
+        "recall": 0.8598,
+        "f1_score": 0.827,
+        "support": 214
+      },
+      "negative": {
+        "precision": 0.8436,
+        "recall": 0.8207,
+        "f1_score": 0.832,
+        "support": 184
+      },
+      "neutral": {
+        "precision": 0.7483,
+        "recall": 0.7181,
+        "f1_score": 0.7329,
+        "support": 149
+      },
+      "toxic": {
+        "precision": 0.914,
+        "recall": 0.8854,
+        "f1_score": 0.8995,
+        "support": 192
+      }
+    },
+    "confusion_matrix_raw": [
+      [
+        184,
+        8,
+        18,
+        4
+      ],
+      [
+        10,
+        151,
+        13,
+        10
+      ],
+      [
+        30,
+        10,
+        107,
+        2
+      ],
+      [
+        7,
+        10,
+        5,
+        170
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.8598,
+        0.0374,
+        0.0841,
+        0.0187
+      ],
+      [
+        0.0543,
+        0.8207,
+        0.0707,
+        0.0543
+      ],
+      [
+        0.2013,
+        0.0671,
+        0.7181,
+        0.0134
+      ],
+      [
+        0.0365,
+        0.0521,
+        0.026,
+        0.8854
+      ]
+    ]
+  },
+  "comparison_on_test": {
+    "delta_macro_f1": 0.0422,
+    "delta_accuracy": 0.0473,
+    "delta_weighted_f1": 0.0466,
+    "per_class_delta_f1": {
+      "positive": 0.0843,
+      "negative": 0.0374,
+      "neutral": -0.0102,
+      "toxic": 0.0577
+    }
+  },
+  "statistical_test": {
+    "contingency_table": {
+      "both_correct (a)": 525,
+      "baseline_correct_phobert_incorrect (b)": 52,
+      "baseline_incorrect_phobert_correct (c)": 87,
+      "both_incorrect (d)": 75
+    },
+    "mcnemar_chi2_statistic": 8.3165,
+    "p_value": 0.00393,
+    "statistically_significant_at_05": true,
+    "statistically_significant_at_01": true,
+    "interpretation": "PhoBERT corrected 87 baseline errors while introducing 52 new errors. Net correct difference: 35 samples. McNemar p-value = 0.00393."
+  },
+  "system_metadata": {
+    "python_version": "3.11.9",
+    "torch_version": "2.14.0+cpu",
+    "cuda_available": false,
+    "device_used": "cpu"
+  }
+}

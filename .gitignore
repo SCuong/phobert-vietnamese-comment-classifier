@@ -1,0 +1,24 @@
+# Local dependency and build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+
+# Generated and private assets
+artifacts/runs/
+artifacts/model/
+data/*
+!data/README.md
+.env*
+*.csv
+*.tsv
+*.parquet
+*.joblib
+*.safetensors
+*.bin
+*.pth
+*.pt
